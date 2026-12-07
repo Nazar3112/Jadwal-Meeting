@@ -1,0 +1,34 @@
+CREATE DATABASE IF NOT EXISTS db_booking;
+USE db_booking;
+
+-- Tabel Ruangan
+CREATE TABLE IF NOT EXISTS ruangan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_ruangan VARCHAR(100) NOT NULL
+);
+
+-- Tabel Booking / Jadwal Meeting
+CREATE TABLE IF NOT EXISTS booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ruangan_id INT NOT NULL,
+    nama_acara VARCHAR(150) NOT NULL,
+    penyelenggara VARCHAR(100) NOT NULL,
+    tanggal DATE NOT NULL,
+    jam_mulai TIME NOT NULL,
+    jam_selesai TIME NOT NULL,
+    FOREIGN KEY (ruangan_id) REFERENCES ruangan(id) ON DELETE CASCADE
+);
+
+-- Data Dummy Ruangan
+INSERT INTO ruangan (id, nama_ruangan) VALUES 
+(1, 'Ruang Meeting Ciremai'),
+(2, 'Ruang Meeting Manglayang'),
+(3, 'Ruang Meeting Malabar');
+
+-- Data Dummy Running Text / Pengumuman
+CREATE TABLE IF NOT EXISTS running_text (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    teks TEXT NOT NULL
+);
+
+INSERT INTO running_text (teks) VALUES ('Mohon menjaga ketertiban dan kebersihan ruang meeting.');
